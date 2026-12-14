@@ -12,3 +12,19 @@ Site path: `assets/banners/<slug>.jpg`, referenced from the article page hero + 
 | bathroom-kitchen-tiles-guide.jpg | إزاي تختار سيراميك الحمام والمطبخ | Canva AI |
 
 Rule: every article gets a real-looking photo, a different scene/angle/light each time, no text or logos in the photo.
+
+| File | Source (Unsplash, free license) |
+|---|---|
+| what-moves-rebar-prices.jpg | https://images.unsplash.com/photo-1697281679290-ad7be1b10682 |
+| cement-prices-december-2026.jpg | https://images.unsplash.com/photo-1575493438282-4e0fb32d1bdd |
+| ceramic-vs-porcelain.jpg | https://images.unsplash.com/photo-1647102256335-7a7370d99924 |
+| check-rebar-weight-spec.jpg | https://images.unsplash.com/photo-1794329117174-df5c5ab9beec |
+| cost-build-100m-house-egypt-2026.jpg | https://images.unsplash.com/photo-1621511075938-f03482369feb |
+| estimate-steel-cement-home.jpg | https://images.unsplash.com/photo-1603901622056-0a5bee231395 |
+| ezz-vs-beshay-vs-garhy-rebar.jpg | https://images.unsplash.com/photo-1763926062529-1edf8664c366 |
+| facade-finish-cost-compare.jpg | https://images.unsplash.com/photo-1788204996799-e2472f7f3ef3 |
+| finishing-cost-120m-flat-2026.jpg | https://images.unsplash.com/photo-1634586648651-f1fb9ec10d90 |
+| ordinary-vs-sulphate-resistant-cement.jpg | https://images.unsplash.com/photo-1784644579477-3fa2b0af8ac2 |
+| red-brick-sizes-count.jpg | https://images.unsplash.com/photo-1495578942200-c5f5d2137def |
+| sand-gravel-prices-estimate.jpg | https://images.unsplash.com/photo-1785791516517-aae4ca2fcfcb |
+| building-materials-prices-week-1-december-2026.jpg | https://images.unsplash.com/photo-1723107638858-331404b1a09a |
