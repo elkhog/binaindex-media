@@ -11,7 +11,7 @@ def en(n): return f"{n:,}"
 def pill(r):
   if r['dir']=='u' and r['chg']: return f'<span class="pill up">▲ {r["chg"]:.2f}%</span>'
   if r['dir']=='d' and r['chg']: return f'<span class="pill dn">▼ {r["chg"]:.2f}%</span>'
-  return '<span class="pill fl">ثابت · Unchanged</span>'
+  return '<span class="pill fl">● ثابت · Unchanged</span>'
 def lg(r): k=r.get('co') or r.get('lg'); return f'<img class="lg" src="{k}.png">' if k else '<div class="lg"></div>'
 def short(n): return n.replace(' (أطوال)','').replace('حديد ','').replace('أسمنت ','')
 def shorten(n): return n.replace(' (bars)','').replace(' Steel','').replace(' Cement','')
@@ -39,9 +39,9 @@ B=f'''<div class="top">{BRAND}<div class="date">{date_ar}<small>{date_en}</small
 <div class="grid">{cards}</div><div class="photo" style="background-image:url(cement.jpg)"><span>أسعار استرشادية تسليم أرض المصنع<br><small>Guide ex-factory prices</small></span></div>{FOOT}'''
 open('B.html','w').write(page(B,'B'))
 # W: WhatsApp channel summary
-def mini(r): return f'<div class="mr">{lg(r)}<div class="nm"><b>{short(r["name"])}</b><small>{shorten(r["name_en"])}</small></div><div class="pr"><b>{ar(r["price"])}</b><small>{en(r["price"])}</small></div><span class="dot {"up" if r["dir"]=="u" and r["chg"] else "dn" if r["dir"]=="d" and r["chg"] else "fl"}">{"▲" if r["dir"]=="u" and r["chg"] else "▼" if r["dir"]=="d" and r["chg"] else "="}</span></div>'
+def mini(r): return f'<div class="mr">{lg(r)}<div class="nm"><b>{short(r["name"])}</b><small>{shorten(r["name_en"])}</small></div><div class="pr"><b>{ar(r["price"])}</b><small>{en(r["price"])}</small></div><span class="dot {"up" if r["dir"]=="u" and r["chg"] else "dn" if r["dir"]=="d" and r["chg"] else "fl"}">{"▲" if r["dir"]=="u" and r["chg"] else "▼" if r["dir"]=="d" and r["chg"] else "●"}</span></div>'
 W=f'''<div class="wh" style="background-image:url({PH[2]})"><div class="shade"></div>{BRAND}<div class="wt"><h1>📊 أسعار مواد البناء النهارده</h1><h2>Building materials prices today</h2><div class="dt">{date_ar} · {date_en}</div></div></div>
 <div class="cols"><div class="col"><div class="ch">الحديد <small>Rebar · ج/طن</small></div>{''.join(mini(r) for r in st)}</div><div class="col"><div class="ch">الأسمنت <small>Cement · ج/طن</small></div>{''.join(mini(r) for r in ce)}</div></div>
 <div class="strip"><div><img class="lg" src="brick.png"><b>الطوب الأحمر من {ar(min(r["price"] for r in br))} ج/ألف</b><small>Red brick from EGP {en(min(r["price"] for r in br))} / 1,000</small></div><div><img class="lg" src="cleopatra.png"><b>السيراميك من {ar(min(r["price"] for r in cr))} ج/م²</b><small>Ceramics from EGP {en(min(r["price"] for r in cr))} / m²</small></div></div>
-<div class="note">= ثابت · ▲ طلع · ▼ نزل — أسعار استرشادية تسليم أرض المصنع · Guide ex-factory prices</div>{FOOT}'''
+<div class="note"><span style=\"color:#9CA3AF\">●</span> ثابت · <span style=\"color:#16A34A\">▲</span> طلع · <span style=\"color:#DC2626\">▼</span> نزل — أسعار استرشادية تسليم أرض المصنع · Guide ex-factory prices</div>{FOOT}'''
 open('W.html','w').write(page(W,'W'))

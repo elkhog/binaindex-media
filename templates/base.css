@@ -16,7 +16,7 @@ h2{font-family:SG;font-weight:700}
 .date small{font-size:17px;opacity:.75;margin-top:3px}
 .lg{width:72px;height:72px;border-radius:16px;background:#fff;object-fit:contain;flex:none;border:2px solid #EEEAE3}
 .pill{font-family:SG,Plex;font-size:17px;padding:8px 12px;border-radius:10px;white-space:nowrap;flex:none}
-.pill.fl{background:#EEEAE3;color:#5B6068}
+.pill.fl{background:#EEEAE3;color:#5B6068}.pill.fl::first-letter{color:#9CA3AF}
 .pill.up{background:#16A34A;color:#fff}.pill.dn{background:#DC2626;color:#fff}
 .nm{flex:1;min-width:0}
 .nm b{font-size:30px;display:block;line-height:1.2}
@@ -83,7 +83,7 @@ h2{font-family:SG;font-weight:700}
 .W .nm b{font-size:24px}.W .nm small{font-size:14px}
 .W .pr b{font-size:32px}.W .pr small{font-size:14px}
 .W .dot{width:34px;height:34px;border-radius:9px;display:grid;place-items:center;font-size:18px;flex:none;font-family:SG}
-.W .dot.fl{background:#EEEAE3;color:#5B6068}.W .dot.up{background:#16A34A;color:#fff}.W .dot.dn{background:#DC2626;color:#fff}
+.W .dot.fl{background:transparent;color:#9CA3AF;font-size:22px}.W .dot.up{background:transparent;color:#16A34A;font-size:24px}.W .dot.dn{background:transparent;color:#DC2626;font-size:24px}
 .W .strip{margin:16px 30px 0;background:#1C1F23;color:#fff;border-radius:20px;padding:16px 20px;display:grid;grid-template-columns:1fr 1fr;gap:16px}
 .W .strip div{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
 .W .strip .lg{width:52px;height:52px;border:0}
