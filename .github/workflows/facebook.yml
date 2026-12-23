@@ -1,0 +1,31 @@
+name: Post to Facebook Page
+
+on:
+  schedule:
+    # Cairo slots are 13:00, 17:00 and 21:00 (UTC+2 in winter, UTC+3 in summer).
+    - cron: '3,13,23,33,43,53 10-21 * * *'
+  push:
+    branches: [main]
+    paths: ['posts/**/wa/*.json']
+  workflow_dispatch:
+
+permissions:
+  contents: write # tags mark the slots that were published
+
+concurrency:
+  group: facebook-post
+
+jobs:
+  post:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - run: node tools/facebook/post.mjs
+        env:
+          FB_LIVE: ${{ vars.FB_LIVE }}
+          FB_PAGE_ID: ${{ vars.FB_PAGE_ID }}
+          FB_PAGE_TOKEN: ${{ secrets.FB_PAGE_TOKEN }}
+          GITHUB_TOKEN: ${{ github.token }}
