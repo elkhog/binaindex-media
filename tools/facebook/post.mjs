@@ -60,9 +60,9 @@ async function claim(tag) {
   throw new Error(`Could not create tag ${tag}: ${res.status} ${text}`);
 }
 
-async function graph(path, form) {
+async function graph(path, token, form) {
   const res = await fetch(`${GRAPH}/${path}`, {
-    method: 'POST', headers: { authorization: `Bearer ${env.FB_PAGE_TOKEN}` }, body: form,
+    method: form ? 'POST' : 'GET', headers: { authorization: `Bearer ${token}` }, body: form,
   });
   const data = await res.json();
   if (data.error) {
@@ -73,11 +73,20 @@ async function graph(path, form) {
   return data;
 }
 
-async function publish(date, post) {
+// Posting needs the Page's own token, which the system user token can read.
+async function findPage() {
+  const { data } = await graph('me/accounts?fields=id,name,access_token', env.FB_SYSTEM_TOKEN);
+  if (data.length !== 1) {
+    throw new Error(`The token must reach exactly one Page, but it reaches ${data.length}`);
+  }
+  return data[0];
+}
+
+async function publish(page, date, post) {
   const form = new FormData();
   if (!post.media) {
     form.set('message', post.caption);
-    return graph(`${env.FB_PAGE_ID}/feed`, form);
+    return graph(`${page.id}/feed`, page.access_token, form);
   }
   const file = basename(post.media);
   const type = MIME[extname(file).toLowerCase()];
@@ -85,13 +94,12 @@ async function publish(date, post) {
   const isVideo = type.startsWith('video/');
   form.set(isVideo ? 'description' : 'message', post.caption);
   form.set('source', new Blob([await readFile(join('posts', date, file))], { type }), file);
-  return graph(`${env.FB_PAGE_ID}/${isVideo ? 'videos' : 'photos'}`, form);
+  return graph(`${page.id}/${isVideo ? 'videos' : 'photos'}`, page.access_token, form);
 }
 
 async function main() {
-  if (!DRY && !(env.FB_PAGE_ID && env.FB_PAGE_TOKEN)) {
-    throw new Error('FB_LIVE is true but FB_PAGE_ID or FB_PAGE_TOKEN is missing');
-  }
+  if (!DRY && !env.FB_SYSTEM_TOKEN) throw new Error('FB_LIVE is true but FB_SYSTEM_TOKEN is missing');
+  if (DRY && env.FB_SYSTEM_TOKEN) console.log(`Connected to the Page: ${(await findPage()).name}`);
   const { date, minutes } = cairoNow(env.NOW ? new Date(env.NOW) : new Date());
   let failed = false;
 
@@ -109,12 +117,13 @@ async function main() {
         console.log(`${tag}: dry run, would publish ${post.media || 'text only'}\n${post.caption}`);
         continue;
       }
+      const page = await findPage();
       if (!(await claim(tag))) {
         console.log(`${tag}: already published`);
         continue;
       }
       try {
-        const result = await publish(date, post);
+        const result = await publish(page, date, post);
         console.log(`${tag}: published, id ${result.post_id || result.id}`);
       } catch (e) {
         // Release the slot only when nothing can have been published. After a
