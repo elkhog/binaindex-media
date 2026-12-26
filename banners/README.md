@@ -28,3 +28,7 @@ Rule: every article gets a real-looking photo, a different scene/angle/light eac
 | red-brick-sizes-count.jpg | https://images.unsplash.com/photo-1495578942200-c5f5d2137def |
 | sand-gravel-prices-estimate.jpg | https://images.unsplash.com/photo-1785791516517-aae4ca2fcfcb |
 | building-materials-prices-week-1-december-2026.jpg | https://images.unsplash.com/photo-1723107638858-331404b1a09a |
+| ready-mix-vs-site-mixed-concrete.jpg | https://images.unsplash.com/photo-1685464196332-ed9c9da28d9a (Mélyna Côté) |
+| rebar-weight-table.jpg | https://images.unsplash.com/photo-1763771420303-0f11ccf613d1 (Zoshua Colah) |
+| best-time-buy-steel-cement.jpg | https://images.unsplash.com/photo-1710141530542-f792450e736e (Zemos) |
+| building-materials-prices-2026-outlook-2027.jpg | https://images.unsplash.com/photo-1758399750112-366c3c804eb7 (Juzzepo) |
