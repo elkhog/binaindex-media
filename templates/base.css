@@ -10,8 +10,8 @@ small{display:block;font-family:SG,Plex;font-weight:700;letter-spacing:.2px}
 h1{font-family:Cairo;font-weight:800;line-height:1.15}
 h2{font-family:SG;font-weight:700}
 .brand{display:flex;align-items:center;gap:14px;color:#fff}
-.brand b{font-family:Cairo;font-size:34px;display:block;line-height:1}
-.brand small{font-size:15px;letter-spacing:3px;opacity:.8;margin-top:4px}
+.brand .logo{display:block;flex:none}
+.A .brand .logo,.W .brand .logo{width:228px;height:60px}
 .date{color:#fff;font-size:24px;text-align:left}
 .date small{font-size:17px;opacity:.75;margin-top:3px}
 .lg{width:72px;height:72px;border-radius:16px;background:#fff;object-fit:contain;flex:none;border:2px solid #EEEAE3}
