@@ -32,3 +32,7 @@ Rule: every article gets a real-looking photo, a different scene/angle/light eac
 | rebar-weight-table.jpg | https://images.unsplash.com/photo-1763771420303-0f11ccf613d1 (Zoshua Colah) |
 | best-time-buy-steel-cement.jpg | https://images.unsplash.com/photo-1710141530542-f792450e736e (Zemos) |
 | building-materials-prices-2026-outlook-2027.jpg | https://images.unsplash.com/photo-1758399750112-366c3c804eb7 (Juzzepo) |
+| house-building-stages-cost.jpg | https://images.unsplash.com/photo-1768742118995-191a71110ec9 (Wasif Ali) |
+| rebar-prices-january-2027.jpg | https://images.unsplash.com/photo-1745909247906-123b53b70e06 (Araf Ibne Alam) |
+| plumbing-electrical-cost-flat.jpg | https://images.unsplash.com/photo-1778514825784-0659eaf8e7a2 (Steffen Lemmerzahl) |
+| paint-types-prices-egypt.jpg | https://images.unsplash.com/photo-1693985120993-e9b203ce7631 (Andrew Itaga) |
